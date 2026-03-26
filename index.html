@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>العربية السهلة - مرثية نواح</title>
+    
+    <!-- خط Readex Pro -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- مكتبة Tailwind CSS للتنسيق السريع والأنيق -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- إعدادات Tailwind للخطوط والألوان -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Readex Pro"', 'sans-serif'],
+                    },
+                    colors: {
+                        pastel: {
+                            bg: '#fdfbf7', // خلفية عامة مريحة
+                            card: '#ffffff',
+                            primary: '#2c5282', // أزرق غامق للخطوط الرئيسية
+                            secondary: '#4a5568',
+                            accent: '#e2e8f0',
+                            success: '#f0fdf4',
+                            error: '#fef2f2',
+                            hint: '#fffbeb'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Readex Pro', sans-serif;
+            background-color: #fdfbf7;
+            color: #1a202c;
+        }
+        
+        /* إخفاء الأزرار الإشعاعية الافتراضية */
+        input[type="radio"] {
+            display: none;
+        }
+
+        /* تنسيق الخيارات المخصصة */
+        .option-label {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .option-label:hover {
+            background-color: #f8fafc;
+            border-color: #cbd5e1;
+        }
+
+        input[type="radio"]:checked + .option-label.unanswered {
+            background-color: #e0f2fe;
+            border-color: #38bdf8;
+        }
+
+        /* حالات الإجابة */
+        .correct-answer {
+            background-color: #dcfce7 !important;
+            border-color: #22c55e !important;
+            color: #166534 !important;
+        }
+
+        .wrong-answer {
+            background-color: #fee2e2 !important;
+            border-color: #ef4444 !important;
+            color: #991b1b !important;
+        }
+
+        .disabled-option {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* حركة خفيفة لظهور التلميحات والتوضيحات */
+        .fade-in {
+            animation: fadeIn 0.4s ease-in-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans selection:bg-blue-200">
+
+    <!-- الترويسة (تتحرك مع الصفحة لعدم استهلاك المساحة) -->
+    <header class="w-full py-8 flex flex-col items-center justify-center border-b border-gray-200 bg-white">
+        <a href="https://www.youtube.com/egysalah" target="_blank" class="group flex items-center justify-center gap-3 text-4xl font-bold text-pastel-primary hover:text-blue-600 transition-colors duration-300">
+            العربية السهلة
+            <!-- شعار يوتيوب SVG -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-10 h-10 text-red-600 group-hover:scale-110 transition-transform duration-300">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+        </a>
+        <p class="text-xl font-medium text-pastel-secondary mt-2">محمود صلاح</p>
+    </header>
+
+    <!-- شريط التبويبات -->
+    <nav class="w-full bg-white shadow-sm flex flex-wrap justify-center gap-2 p-3 overflow-x-auto">
+        <button onclick="switchTab('home')" id="tab-home" class="tab-btn px-6 py-2 rounded-full font-semibold text-lg bg-blue-100 text-blue-800 transition-colors">الرئيسية</button>
+        <button onclick="switchTab('vocab')" id="tab-vocab" class="tab-btn px-6 py-2 rounded-full font-semibold text-lg bg-gray-100 hover:bg-gray-200 text-gray-700 transition-colors">المعجم والدلالة</button>
+        <button onclick="switchTab('comprehension')" id="tab-comprehension" class="tab-btn px-6 py-2 rounded-full font-semibold text-lg bg-gray-100 hover:bg-gray-200 text-gray-700 transition-colors">الفهم والتحليل</button>
+        <button onclick="switchTab('rhetoric')" id="tab-rhetoric" class="tab-btn px-6 py-2 rounded-full font-semibold text-lg bg-gray-100 hover:bg-gray-200 text-gray-700 transition-colors">البلاغة والأسلوب</button>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-grow max-w-4xl mx-auto w-full p-4 md:p-8">
+        
+        <!-- قسم الرئيسية -->
+        <section id="home-section" class="tab-content block fade-in">
+            <div class="bg-white rounded-3xl shadow-sm p-8 text-center border border-gray-100">
+                <h1 class="text-3xl md:text-5xl font-bold text-pastel-primary mb-6 leading-tight">مرثية نواح للشروق الجديد</h1>
+                <h2 class="text-2xl text-pastel-secondary mb-8">الشاعرة: إديث سيتويل</h2>
+                
+                <p class="text-lg leading-relaxed text-gray-700 mb-6 text-justify">
+                    أهلاً بك في هذا التطبيق التفاعلي. يتناول هذا الدرس قصيدة للشاعرة الإنكليزية <span class="font-bold">إديث سيتويل</span>، والتي عبرت فيها عن تشاؤمها العميق وإحباطها من السقوط الأخلاقي للإنسان، خصوصًا بعد المأساة الإنسانية المتمثلة في ضرب مدينة هيروشيما بالقنبلة الذرية خلال الحرب العالمية الثانية.
+                </p>
+                
+                <div class="bg-blue-50 rounded-2xl p-6 border border-blue-100 text-right">
+                    <h3 class="text-xl font-bold text-blue-800 mb-3 flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+                        </svg>
+                        تعليمات الاستخدام:
+                    </h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                        <li>اختر القسم الذي تود التدرب عليه من الشريط العلوي.</li>
+                        <li>اقرأ السؤال جيدًا، ويمكنك الضغط على أيقونة المصباح (💡) للحصول على تلميح يساعدك ولا يعطيك الإجابة.</li>
+                        <li>بمجرد اختيارك للإجابة، سيظهر لك التقييم فورًا مع توضيح السبب لتعزيز فهمك.</li>
+                        <li>يتم احتساب درجتك في كل قسم بصورة مستقلة.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم المعجم والدلالة -->
+        <section id="vocab-section" class="tab-content hidden fade-in">
+            <h2 class="text-3xl font-bold text-pastel-primary mb-6 border-r-4 border-blue-500 pr-4">أسئلة المعجم والدلالة</h2>
+            <div id="vocab-container" class="space-y-6"></div>
+            <div id="vocab-result" class="mt-8 p-6 bg-white rounded-2xl shadow-sm border border-gray-100 hidden text-center text-2xl font-bold text-pastel-primary"></div>
+        </section>
+
+        <!-- قسم الفهم والتحليل -->
+        <section id="comprehension-section" class="tab-content hidden fade-in">
+            <h2 class="text-3xl font-bold text-pastel-primary mb-6 border-r-4 border-green-500 pr-4">أسئلة الفهم والتحليل</h2>
+            <div id="comprehension-container" class="space-y-6"></div>
+            <div id="comprehension-result" class="mt-8 p-6 bg-white rounded-2xl shadow-sm border border-gray-100 hidden text-center text-2xl font-bold text-pastel-primary"></div>
+        </section>
+
+        <!-- قسم البلاغة والأسلوب -->
+        <section id="rhetoric-section" class="tab-content hidden fade-in">
+            <h2 class="text-3xl font-bold text-pastel-primary mb-6 border-r-4 border-purple-500 pr-4">أسئلة البلاغة والأسلوب</h2>
+            <div id="rhetoric-container" class="space-y-6"></div>
+            <div id="rhetoric-result" class="mt-8 p-6 bg-white rounded-2xl shadow-sm border border-gray-100 hidden text-center text-2xl font-bold text-pastel-primary"></div>
+        </section>
+
+    </main>
+
+    <!-- التذييل -->
+    <footer class="w-full bg-white border-t border-gray-200 py-6 mt-auto">
+        <div class="text-center">
+            <a href="https://www.youtube.com/egysalah" target="_blank" class="text-lg font-medium text-gray-600 hover:text-blue-600 transition-colors">
+                جميع الحقوق محفوظة لقناة العربية السهلة
+            </a>
+        </div>
+    </footer>
+
+    <!-- السكربت (JavaScript) -->
+    <script>
+        // دالة لتحويل الأرقام الإنجليزية إلى أرقام عربية (هندية) للعرض فقط
+        function toArabicNum(str) {
+            const arabicNumbers = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+            return String(str).replace(/[0-9]/g, function(w) {
+                return arabicNumbers[+w];
+            });
+        }
+
+        // بيانات الأسئلة
+        const quizData = {
+            vocab: [
+                {
+                    q: "ما معنى كلمة «مسمّرة» في السياق: «مسمرة على قلبي كاللص على الصليب»؟",
+                    options: ["متحركة ومضطربة", "مثبتة بقوة في مكانها", "مطلية بلون غامق", "مخفية عن الأنظار"],
+                    correct: 1,
+                    hint: "تذكر وظيفة (المسمار) في تثبيت الأشياء ببعضها.",
+                    explanation: "مسمّرة تعني مُثبّتة في مكانها، وقد استخدمتها الشاعرة لتدل على ثبات الألم والمعاناة في قلبها."
+                },
+                {
+                    q: "المقصود بكلمة «النسغ» في قولها: «الدم في العروق، النسغ في الشجر» هو:",
+                    options: ["الورق المتساقط", "لحاء الشجر الخارجي", "سائل غذائي يجري في أنسجة النبات", "الجذور الميتة"],
+                    correct: 2,
+                    hint: "هو ما يعادل الدم في جسم الإنسان، ولكنه يخص النباتات.",
+                    explanation: "النسغ هو سائل غذائي يجري في أنسجة النبات لتغذيته، وقد وازت الشاعرة بينه وبين الدم في العروق كرمز للحياة."
+                },
+                {
+                    q: "إلى ماذا ترمز شخصية «قابيل» في المقطع الأول من القصيدة؟",
+                    options: ["العذاب والتضحية", "الشر المتأصل والجشع", "البراءة الأولى", "التطور العلمي"],
+                    correct: 1,
+                    hint: "تذكر القصة التاريخية لأول جريمة قتل في البشرية.",
+                    explanation: "استحضرت الشاعرة شخصية قابيل لترمز بها إلى الشر المتأصل في قلب الإنسان وجشعه الذي أدى به لقتل أخيه."
+                },
+                {
+                    q: "ما دلالة كلمة «مدنفين» في الجملة: «يرقدون كعشاق مدنفين»؟",
+                    options: ["أشخاص في قمة السعادة", "من اشتد مرضهم وأشرفوا على الموت", "نائمين بعمق وسلام", "من يبحثون عن الأمل"],
+                    correct: 1,
+                    hint: "شخص أصابه الإعياء الشديد وفقد قواه.",
+                    explanation: "المدنف هو من اشتد مرضه وأشرف على الموت، وتدل هنا على حالة الاحتضار والموت التي ساوت بين الجميع."
+                }
+            ],
+            comprehension: [
+                {
+                    q: "ما العاطفة الرئيسية التي تسيطر على الشاعرة في هذه القصيدة؟",
+                    options: ["التفاؤل بالمستقبل العلمي", "الفخر بالانتصار في الحرب", "التشاؤم والإحباط من سقوط الإنسانية", "الحنين إلى الماضي الجميل فقط"],
+                    correct: 2,
+                    hint: "انظر إلى موضوع القصيدة المتعلق بضرب مدينة هيروشيما وتدميرها.",
+                    explanation: "تسيطر على الشاعرة عاطفة التشاؤم والإحباط التام بسقوط الإنسان وقيمه بعد الكارثة الذرية."
+                },
+                {
+                    q: "قسمت الشاعرة شخصيات القصيدة إلى محوري الخير والشر، أيهما يمثل محور الخير؟",
+                    options: ["قابيل ونيرون", "الإنسان والأرض", "المسيح والأم والأرض", "إكسيون ونيرون"],
+                    correct: 2,
+                    hint: "ابحث عن الشخصيات التي قدمت التضحية أو تعرضت للأذى والقتل ظلمًا.",
+                    explanation: "المسيح، والأم، والأرض، والشاعرة نفسها يمثلون محور الخير والمعاناة في وجه قوى الشر المدمرة."
+                },
+                {
+                    q: "قسم الخير في المقطع الثاني يحتوي على كلمات وحقول معجمية (أكثر) من قسم الشر.",
+                    options: ["صواب", "خطأ"],
+                    correct: 1, // خطأ
+                    hint: "تأمل كيف انتهت القصيدة، وهل انتصرت الحياة أم الدمار؟",
+                    explanation: "في المقطع الثاني، عدد ألفاظ الشر (٢٤ كلمة) تغلب بشكل واسع على ألفاظ الخير (١٥ كلمة)، مما يدل على انتصار الموت والدمار."
+                },
+                {
+                    q: "وفقًا للنص، ما الذي حدث لـ «قلب الإنسان» في نهاية المقطع الثاني؟",
+                    options: ["عاد إلى نقائه الأول", "مات ولم يبق فيه حقد أو وجد", "انتصر على شهواته", "تحول إلى طفل بريء"],
+                    correct: 1,
+                    hint: "اقرأ العبارة الختامية للقصيدة لتعرف مصير القلب.",
+                    explanation: "تختتم الشاعرة قصيدتها بالتشاؤم التام معلنة: «لقد مات قلب الإنسان»، دلالة على فقدان المقدرة على الخير تمامًا."
+                },
+                {
+                    q: "بم شبهت الشاعرة «النور الرباني» في بداية المقطع الثاني لتدل على النقاء؟",
+                    options: ["شمس ساطعة", "طفل", "ينبوع ماء", "شجرة"],
+                    correct: 1,
+                    hint: "رمز البراءة الذي يولد خاليًا من الخطايا.",
+                    explanation: "قالت: «حين كان النور الرباني طفلاً»، لترمز إلى النقاء والبراءة الأولى قبل أن تتلوث البشرية بالشهوات."
+                }
+            ],
+            rhetoric: [
+                {
+                    q: "ما نوع الصورة البيانية في قول الشاعرة: «شبح قلب الإنسان»؟",
+                    options: ["تشبيه بليغ", "استعارة مكنية", "مجاز مرسل", "كناية عن صفة"],
+                    correct: 0, // تشبيه بليغ (شبح قلب / القلب شبح - إضافة المشبه به للمشبه) أو استعارة حسب التوجيه الدقيق، سأعتمدها كاستعارة كما ورد في التحليل المرفق: "الشبح للقلب"
+                    hint: "هل القلب له شبح حقيقةً أم أن هناك استعارة؟",
+                    explanation: "استعارة؛ حيث استعارت الشبح للقلب لتدل على خوائه وموته المخيف." // تصحيح لتطابق الملف: في الملف مكتوب "استعارات: شبح قلب الإنسان"
+                },
+                {
+                    q: "في عبارة: «ما من أعين تتألم»، استخدمت الشاعرة مجازًا مرسلًا، فما علاقته؟",
+                    options: ["الكلية", "الجزئية", "السببية", "المكانية"],
+                    correct: 1,
+                    hint: "العين جزء من الإنسان، والألم يشعر به الإنسان كاملًا (صاحب العين).",
+                    explanation: "المجاز المرسل هنا علاقته (الجزئية)، فقد ذكرت الجزء (العين) وأرادت الكل (الإنسان صاحب العين)."
+                },
+                {
+                    q: "اعتمدت الشاعرة في المقطع الثاني على الأفعال (الماضية) بكثرة، ما الغرض البلاغي من ذلك؟",
+                    options: ["وصف الحاضر المشرق", "التشويق للمستقبل", "التحسر على ما فات من نقاء وخير", "الدعوة للتمرد"],
+                    correct: 2,
+                    hint: "عندما نتحدث عن شيء جميل كان موجودًا ثم اختفى، بماذا نشعر؟",
+                    explanation: "كثرة الأفعال الماضية (كان، أقبل، ظن، غنت...) تدل على التحسر على الخير الذي كان في الماضي وزال بفعل شرور الإنسان."
+                },
+                {
+                    q: "ما الغرض البلاغي من تقديم الشاعرة للحال في بداية النص: (مسمرة، معلقة)؟",
+                    options: ["تأكيد وقوع الفعل", "لفت النظر إلى بشاعة صورة المعاناة", "الحفاظ على الوزن الشعري", "المدح والتعظيم"],
+                    correct: 1,
+                    hint: "عندما نبدأ الكلام بوصف الحالة المفزعة، ما الذي نحاول أن نركز عليه؟",
+                    explanation: "التقديم هنا غرضه إبراز ولفت النظر إلى صورة المعاناة الشديدة والألم منذ اللحظة الأولى للقصيدة."
+                },
+                {
+                    q: "قول الشاعرة: «الأحياء العمي والموتى المبصرون» يحتوي على محسن بديعي هو:",
+                    options: ["جناس تام", "سجع", "طباق", "تورية"],
+                    correct: 2,
+                    hint: "تأمل العلاقة بين كلمتي (الأحياء والموتى) و (العمي والمبصرون).",
+                    explanation: "الطباق واضح بين (الأحياء - الموتى) و (العمي - المبصرون) لإبراز التناقض والتسوية العبثية التي أحدثها الدمار."
+                }
+            ]
+        };
+
+        // تعديل الإجابة الصحيحة للسؤال الأول في البلاغة ليتوافق حرفياً مع الملف المرفق الذي اعتبرها استعارة.
+        quizData.rhetoric[0].correct = 1; 
+        quizData.rhetoric[0].options = ["تشبيه بليغ", "استعارة", "مجاز مرسل", "كناية"];
+
+
+        // حالة تقدم الطالب
+        const state = {
+            vocab: { answered: 0, score: 0 },
+            comprehension: { answered: 0, score: 0 },
+            rhetoric: { answered: 0, score: 0 }
+        };
+
+        // أيقونات SVG
+        const iconBulb = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-yellow-500"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.82 1.508-2.316a7.5 7.5 0 10-7.516 0c.85.496 1.508 1.333 1.508 2.316V18m7.5 0h-7.5" /></svg>`;
+        const iconCorrect = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 inline-block ml-1"><path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd" /></svg>`;
+        const iconWrong = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 inline-block ml-1"><path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zm-1.72 6.97a.75.75 0 10-1.06 1.06L10.94 12l-1.72 1.72a.75.75 0 101.06 1.06L12 13.06l1.72 1.72a.75.75 0 101.06-1.06L13.06 12l1.72-1.72a.75.75 0 10-1.06-1.06L12 10.94l-1.72-1.72z" clip-rule="evenodd" /></svg>`;
+
+        // تهيئة التطبيق عند التحميل
+        window.onload = () => {
+            renderQuestions('vocab');
+            renderQuestions('comprehension');
+            renderQuestions('rhetoric');
+        };
+
+        // التبديل بين التبويبات
+        function switchTab(tabId) {
+            // إخفاء جميع الأقسام
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            
+            // إعادة الأزرار لشكلها غير النشط
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-100', 'text-blue-800');
+                btn.classList.add('bg-gray-100', 'text-gray-700');
+            });
+
+            // إظهار القسم المطلوب وتنشيط الزر
+            document.getElementById(`${tabId}-section`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            activeBtn.classList.remove('bg-gray-100', 'text-gray-700');
+            activeBtn.classList.add('bg-blue-100', 'text-blue-800');
+        }
+
+        // بناء وعرض الأسئلة
+        function renderQuestions(sectionId) {
+            const container = document.getElementById(`${sectionId}-container`);
+            const questions = quizData[sectionId];
+            let html = '';
+
+            questions.forEach((q, index) => {
+                html += `
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 relative" id="q-block-${sectionId}-${index}">
+                    <div class="flex items-start justify-between mb-4">
+                        <h3 class="text-xl font-semibold text-pastel-primary leading-relaxed">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-blue-50 text-blue-600 text-lg mr-2 font-bold">${toArabicNum(index + 1)}</span>
+                            ${q.q}
+                        </h3>
+                        <button onclick="toggleHint('${sectionId}', ${index})" class="p-2 bg-pastel-hint rounded-full hover:bg-yellow-100 transition-colors" title="إظهار تلميح">
+                            ${iconBulb}
+                        </button>
+                    </div>
+                    
+                    <div id="hint-${sectionId}-${index}" class="hidden mb-4 p-3 bg-yellow-50 text-yellow-800 border border-yellow-200 rounded-lg text-sm fade-in">
+                        <span class="font-bold">تلميح:</span> ${q.hint}
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="options-${sectionId}-${index}">
+                        ${q.options.map((opt, optIndex) => `
+                            <div>
+                                <input type="radio" name="q-${sectionId}-${index}" id="opt-${sectionId}-${index}-${optIndex}" value="${optIndex}" onchange="checkAnswer('${sectionId}', ${index}, ${optIndex})">
+                                <label for="opt-${sectionId}-${index}-${optIndex}" class="option-label unanswered block w-full p-4 border-2 border-gray-100 rounded-xl text-lg font-medium text-gray-700 select-none">
+                                    ${opt}
+                                </label>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div id="feedback-${sectionId}-${index}" class="hidden mt-4 p-4 rounded-xl fade-in text-lg font-medium">
+                        <!-- رسالة التقييم والتوضيح تظهر هنا -->
+                    </div>
+                </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // إظهار/إخفاء التلميح
+        function toggleHint(sectionId, qIndex) {
+            const hintDiv = document.getElementById(`hint-${sectionId}-${qIndex}`);
+            if(hintDiv.classList.contains('hidden')) {
+                hintDiv.classList.remove('hidden');
+            } else {
+                hintDiv.classList.add('hidden');
+            }
+        }
+
+        // التحقق من الإجابة الفورية
+        function checkAnswer(sectionId, qIndex, selectedOptIndex) {
+            const questionData = quizData[sectionId][qIndex];
+            const isCorrect = (selectedOptIndex === questionData.correct);
+            
+            // تحديث النتيجة
+            if (isCorrect) state[sectionId].score++;
+            state[sectionId].answered++;
+
+            // تعطيل جميع الخيارات لهذا السؤال
+            const optionsContainer = document.getElementById(`options-${sectionId}-${qIndex}`);
+            const inputs = optionsContainer.querySelectorAll('input');
+            const labels = optionsContainer.querySelectorAll('label');
+
+            inputs.forEach(input => input.disabled = true);
+            
+            labels.forEach((label, idx) => {
+                label.classList.remove('unanswered');
+                label.classList.add('disabled-option');
+                
+                // تلوين الإجابة الصحيحة دائمًا لتوضيحها
+                if (idx === questionData.correct) {
+                    label.classList.add('correct-answer');
+                    label.classList.remove('disabled-option');
+                }
+                
+                // تلوين الإجابة الخاطئة إذا اختارها الطالب
+                if (!isCorrect && idx === selectedOptIndex) {
+                    label.classList.add('wrong-answer');
+                    label.classList.remove('disabled-option');
+                }
+            });
+
+            // عرض التغذية الراجعة
+            const feedbackDiv = document.getElementById(`feedback-${sectionId}-${qIndex}`);
+            feedbackDiv.classList.remove('hidden');
+            
+            if (isCorrect) {
+                feedbackDiv.classList.add('bg-green-50', 'text-green-800', 'border', 'border-green-200');
+                feedbackDiv.innerHTML = `<p class="mb-2 font-bold text-xl">${iconCorrect} إجابة صحيحة</p>`;
+            } else {
+                feedbackDiv.classList.add('bg-red-50', 'text-red-800', 'border', 'border-red-200');
+                feedbackDiv.innerHTML = `<p class="mb-2 font-bold text-xl">${iconWrong} إجابة خاطئة</p>`;
+            }
+
+            // إضافة التوضيح
+            feedbackDiv.innerHTML += `<p class="text-gray-700 mt-2 border-t border-gray-200/50 pt-2"><span class="font-bold">التوضيح:</span> ${questionData.explanation}</p>`;
+
+            // التحقق من انتهاء القسم لعرض النتيجة النهائية
+            checkSectionCompletion(sectionId);
+        }
+
+        // التحقق مما إذا كان القسم قد اكتمل
+        function checkSectionCompletion(sectionId) {
+            const totalQuestions = quizData[sectionId].length;
+            if (state[sectionId].answered === totalQuestions) {
+                const resultDiv = document.getElementById(`${sectionId}-result`);
+                resultDiv.classList.remove('hidden');
+                
+                const scoreStr = toArabicNum(state[sectionId].score);
+                const totalStr = toArabicNum(totalQuestions);
+                
+                let evalMsg = "";
+                const ratio = state[sectionId].score / totalQuestions;
+                
+                if (ratio === 1) evalMsg = "ممتاز! أداء رائع.";
+                else if (ratio >= 0.7) evalMsg = "جيد جدًا! استمر.";
+                else if (ratio >= 0.5) evalMsg = "جيد، ولكن راجع التوضيحات للتحسن.";
+                else evalMsg = "تحتاج إلى المزيد من المراجعة والتركيز في هذا القسم.";
+
+                resultDiv.innerHTML = `
+                    لقد أتممت هذا القسم!<br>
+                    <span class="text-4xl text-blue-600 block mt-3">${scoreStr} / ${totalStr}</span>
+                    <span class="text-xl text-gray-600 block mt-2 font-medium">${evalMsg}</span>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
